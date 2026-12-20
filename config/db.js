@@ -3,7 +3,11 @@ const mongoose = require("mongoose");
 
 const connectDB = async () => {
     try {
-        await mongoose.connect("mongodb://127.0.0.1:27017/vrikshacare");
+        const mongoURI =
+            process.env.MONGODB_URI ||
+            "mongodb://127.0.0.1:27017/vrikshacare";
+
+        await mongoose.connect(mongoURI);
 
         console.log("MongoDB Connected Successfully!");
     } catch (error) {
