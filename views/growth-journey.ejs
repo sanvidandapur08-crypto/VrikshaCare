@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Growth Journey | VrikshaCare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include("partials/header") %>
+
+    <main class="growth-page">
+
+        <!-- Hero Section -->
+        <section class="growth-hero">
+            <div class="growth-hero-content">
+                <span class="growth-tag">EVERY PLANT HAS A STORY</span>
+
+                <h1>Track Your Plant's Growth Journey</h1>
+
+                <p>
+                    Observe, record and celebrate every stage of your
+                    plant's development with VrikshaCare.
+                </p>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="growth-intro">
+            <h2>Grow With Your Plants</h2>
+
+            <p>
+                Healthy plant growth requires observation, patience
+                and regular care. VrikshaCare's Growth Journey helps
+                plant lovers maintain records of their plants and
+                observe changes over time.
+            </p>
+        </section>
+
+        <!-- Add Plant Section -->
+        <section class="growth-add-section">
+
+            <h2>Start a New Plant Journey</h2>
+
+            <form id="growthForm" class="growth-form">
+
+                <div class="growth-form-group">
+                    <label for="plantName">Plant Name</label>
+
+                    <input
+                        type="text"
+                        id="plantName"
+                        name="plantName"
+                        placeholder="Example: Tomato Plant"
+                        required
+                    >
+                </div>
+
+                <div class="growth-form-group">
+                    <label for="plantDate">Planting Date</label>
+
+                    <input
+                        type="date"
+                        id="plantDate"
+                        name="plantDate"
+                        required
+                    >
+                </div>
+
+                <div class="growth-form-group">
+                    <label for="plantNotes">Initial Observation</label>
+
+                    <textarea
+                        id="plantNotes"
+                        name="notes"
+                        placeholder="Write about your plant..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="growth-button">
+                    Start Growth Journey
+                </button>
+
+                <p id="growthMessage"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Journey Records -->
+        <section class="growth-records">
+
+            <h2>My Plant Journeys</h2>
+
+            <p>
+                Your plant records will appear here after you add
+                a new plant.
+            </p>
+
+            <div id="growthRecords" class="growth-record-list">
+
+                <div class="growth-empty">
+                    <div class="growth-empty-icon">🌱</div>
+
+                    <h3>Your journey starts here!</h3>
+
+                    <p>
+                        Add your first plant to begin recording
+                        its growth.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Growth Tips -->
+        <section class="growth-tips">
+
+            <h2>Plant Growth Observation Tips</h2>
+
+            <div class="growth-tip-grid">
+
+                <article class="growth-tip-card">
+                    <span>📸</span>
+
+                    <h3>Observe Regularly</h3>
+
+                    <p>
+                        Record visible changes and take photographs
+                        periodically.
+                    </p>
+                </article>
+
+                <article class="growth-tip-card">
+                    <span>💧</span>
+
+                    <h3>Monitor Watering</h3>
+
+                    <p>
+                        Observe soil moisture and maintain suitable
+                        watering practices.
+                    </p>
+                </article>
+
+                <article class="growth-tip-card">
+                    <span>🍃</span>
+
+                    <h3>Check Plant Health</h3>
+
+                    <p>
+                        Observe leaves, stems and new growth for
+                        noticeable changes.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer") %>
+
+    <script src="/js/growthJourney.js"></script>
+
+</body>
+</html>

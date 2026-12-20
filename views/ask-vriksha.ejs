@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Vriksha | VrikshaCare</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include("partials/header") %>
+
+    <main class="ask-vriksha-page">
+
+        <section class="ask-hero">
+            <span>🌿 VRIKSHAYURVEDA KNOWLEDGE ASSISTANT</span>
+            <h1>Ask Vriksha</h1>
+            <p>
+                Explore plant care knowledge through traditional
+                Vrikshayurveda wisdom and modern gardening practices.
+            </p>
+        </section>
+
+        <section class="ask-intro">
+            <h2>What Would You Like to Know?</h2>
+            <p>
+                Choose a plant-care topic and find simple,
+                educational answers to your questions.
+            </p>
+        </section>
+
+        <section class="ask-box">
+
+            <div class="ask-icon">🌱</div>
+
+            <h2>Ask Your Plant Care Question</h2>
+
+            <label for="questionCategory">Choose a Category</label>
+
+            <select id="questionCategory">
+                <option value="">Select a category</option>
+                <option value="watering">Water Management</option>
+                <option value="soil">Soil Health</option>
+                <option value="leaves">Leaf Problems</option>
+                <option value="nourishment">Natural Nourishment</option>
+                <option value="growth">Plant Growth</option>
+                <option value="vrikshayurveda">Vrikshayurveda</option>
+            </select>
+
+            <label for="plantQuestion">Choose Your Question</label>
+
+            <select id="plantQuestion" disabled>
+                <option value="">Select a question</option>
+            </select>
+
+<label for="answerLanguage">Choose Answer Language</label>
+
+<select id="answerLanguage">
+    <option value="en">English</option>
+    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+    <option value="hi">हिन्दी (Hindi)</option>
+</select>
+
+
+            <button type="button" id="askButton">
+                Get Answer 🌿
+            </button>
+
+            <div id="answerResult">
+                <p>Your answer will appear here.</p>
+            </div>
+
+<div class="voice-controls">
+    <button type="button" id="listenAnswer">
+        🔊 Listen to Answer
+    </button>
+
+    <button type="button" id="stopAnswer">
+        ⏹ Stop Voice
+    </button>
+
+    <p id="voiceMessage"></p>
+</div>
+
+
+        </section>
+
+        <section class="ask-note">
+            <h2>Traditional Wisdom, Modern Understanding</h2>
+            <p>
+                VrikshaCare presents educational information inspired
+                by Vrikshayurveda and modern plant-care knowledge.
+                Suggestions are general guidance, not a confirmed
+                diagnosis of plant diseases.
+            </p>
+        </section>
+
+    </main>
+
+    <%- include("partials/footer") %>
+
+    <script src="/js/askVriksha.js"></script>
+
+</body>
+</html>

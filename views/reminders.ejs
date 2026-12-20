@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Reminders | VrikshaCare</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include("partials/header") %>
+
+    <main class="reminders-page">
+
+        <section class="reminders-hero">
+            <span>🌿 SMART PLANT CARE</span>
+            <h1>Never Miss Your Plant Care</h1>
+            <p>Plan your plant-care activities and keep track of important tasks with VrikshaCare.</p>
+        </section>
+
+        <section class="reminders-intro">
+            <h2>Care With Consistency</h2>
+            <p>Regular observation and timely care support healthy plant growth. Create reminders for watering, nourishment and other plant-care activities.</p>
+        </section>
+
+        <section class="reminder-form-section">
+            <h2>Create a New Reminder</h2>
+
+            <form id="reminderForm" class="reminder-form">
+
+                <label for="reminderPlant">Plant Name</label>
+                <input type="text" id="reminderPlant" required
+                    placeholder="Example: Tomato Plant">
+
+                <label for="reminderType">Care Activity</label>
+                <select id="reminderType" required>
+                    <option value="">Select an activity</option>
+                    <option value="Watering">💧 Watering</option>
+                    <option value="Natural Nourishment">🌱 Natural Nourishment</option>
+                    <option value="Soil Check">🌿 Soil Check</option>
+                    <option value="Pruning">✂️ Pruning</option>
+                    <option value="General Care">🍃 General Care</option>
+                </select>
+
+                <label for="reminderDate">Reminder Date</label>
+                <input type="date" id="reminderDate" required>
+
+                <label for="reminderNotes">Notes</label>
+                <textarea id="reminderNotes" rows="3"
+                    placeholder="Add any additional details..."></textarea>
+
+                <button type="submit" class="growth-button">
+                    Add Reminder
+                </button>
+
+                <p id="reminderMessage"></p>
+            </form>
+        </section>
+
+        <section class="reminder-list-section">
+            <h2>My Care Reminders</h2>
+            <div id="reminderList">
+                <p>No reminders added yet. Start by creating one!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <%- include("partials/footer") %>
+    <script src="/js/reminders.js"></script>
+
+</body>
+</html>

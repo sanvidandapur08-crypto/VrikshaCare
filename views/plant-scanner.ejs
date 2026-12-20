@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Scanner | VrikshaCare</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include("partials/header") %>
+
+    <main class="scanner-page">
+
+        <section class="scanner-hero">
+            <p class="section-tag">SMART PLANT IDENTIFICATION</p>
+            <h1>Discover Your Plant 🌱</h1>
+            <p>
+                Upload a plant photograph to explore its identity
+                through modern technology and Vrikshayurveda knowledge.
+            </p>
+        </section>
+
+        <section class="scanner-card">
+
+            <div class="scanner-icon">📷</div>
+
+            <h2>AI Plant Scanner</h2>
+
+            <p>
+                Take a photograph or choose an existing plant image
+                to discover its possible identity.
+            </p>
+
+            <div class="scanner-upload-area">
+
+                <input
+                    type="file"
+                    id="plantImage"
+                    accept="image/jpeg,image/png,image/webp"
+                    capture="environment"
+                    hidden
+                >
+
+                <div class="upload-placeholder" id="imagePreview">
+                    <span>🌿</span>
+                    <h3>Upload Your Plant Photo</h3>
+                    <p>Choose a clear photograph of your plant.</p>
+                </div>
+
+                <button type="button" class="scanner-upload-button"
+                    onclick="document.getElementById('plantImage').click()">
+                    📷 Choose Photo / Take Picture
+                </button>
+
+                <div class="scanner-actions">
+                    <button type="button" id="clearPhoto"
+                        class="scanner-clear-button" hidden>
+                        Remove Photo
+                    </button>
+
+                    <button type="button" id="analyseButton"
+                        class="scanner-analyse-button" disabled>
+                        Identify Plant 🌱
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="loadingMessage" hidden>
+                🌿 Identifying your plant. Please wait...
+            </p>
+
+            <section id="analysisResult" hidden>
+                <h2>Plant Identification Results</h2>
+                <p id="resultMessage"></p>
+                <div id="plantResults"></div>
+                <p class="scanner-disclaimer">
+                    Identification results are estimates and may not
+                    always be accurate. Verify important findings
+                    before making plant-care decisions.
+                </p>
+            </section>
+
+            <p class="scanner-note">
+                VrikshaCare combines modern plant identification
+                technology with traditional Vrikshayurveda knowledge.
+            </p>
+
+        </section>
+        
+<section class="supported-plants">
+    <div class="supported-plants-heading">
+        <p class="section-tag">VRIKSHACARE PLANT LIBRARY</p>
+        <h2>🌿 Supported Plants</h2>
+        <p>Explore 10 plants currently included in our automatic plant-care library.</p>
+    </div>
+
+    <div class="supported-plants-grid">
+
+        <div class="supported-plant-card">
+            <span>🍅</span>
+            <h3>Tomato</h3>
+            <p><em>Solanum lycopersicum</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🌿</span>
+            <h3>Tulsi</h3>
+            <p><em>Ocimum tenuiflorum</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🌹</span>
+            <h3>Rose</h3>
+            <p><em>Rosa</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🌺</span>
+            <h3>Hibiscus</h3>
+            <p><em>Hibiscus rosa-sinensis</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🪴</span>
+            <h3>Aloe Vera</h3>
+            <p><em>Aloe vera</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🌳</span>
+            <h3>Neem</h3>
+            <p><em>Azadirachta indica</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🌱</span>
+            <h3>Mint</h3>
+            <p><em>Mentha</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🍃</span>
+            <h3>Curry Leaf</h3>
+            <p><em>Murraya koenigii</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🌶️</span>
+            <h3>Chilli</h3>
+            <p><em>Capsicum annuum</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+        <div class="supported-plant-card">
+            <span>🌼</span>
+            <h3>Jasmine</h3>
+            <p><em>Jasminum sambac</em></p>
+            <strong>✓ Care Guide Available</strong>
+        </div>
+
+    </div>
+
+    <p class="supported-plants-note">
+        VrikshaCare will continue expanding its plant-care knowledge library.
+    </p>
+</section>
+
+
+        <section class="scanner-info">
+
+            <h2>Explore Plant Identification</h2>
+
+            <div class="scanner-info-grid">
+
+                <div class="scanner-info-card">
+                    <span>🍃</span>
+                    <h3>Plant Identity</h3>
+                    <p>Explore possible plant names and scientific names.</p>
+                </div>
+
+                <div class="scanner-info-card">
+                    <span>🔬</span>
+                    <h3>Identification Confidence</h3>
+                    <p>View confidence estimates for possible matches.</p>
+                </div>
+
+                <div class="scanner-info-card">
+                    <span>🌿</span>
+                    <h3>Vrikshayurveda</h3>
+                    <p>Connect plant knowledge with traditional Indian practices.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer") %>
+
+    <script src="/js/plantCare.js"></script>
+    <script src="/js/plantScanner.js"></script>
+    
+
+</body>
+</html>

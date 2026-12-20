@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Doctor | VrikshaCare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include("partials/header") %>
+
+    <main class="farmer-doctor">
+
+        <!-- HERO SECTION -->
+        <section class="farmer-hero">
+
+            <span>🌾 SMART FARMER ASSISTANT</span>
+
+            <h1>Your Plant Doctor</h1>
+
+            <p>
+                Worried about your plant?
+                Upload a photograph to explore plant identification,
+                care guidance and possible plant problems.
+            </p>
+
+        </section>
+
+
+        <!-- PLANT IDENTIFICATION SECTION -->
+        <section class="doctor-upload-card">
+
+            <div class="doctor-icon">🌿</div>
+
+            <h2>Upload Your Plant Photo</h2>
+
+            <p>
+                Take a clear picture of the affected leaf,
+                stem or whole plant.
+            </p>
+
+            <label for="plantImage" class="upload-button">
+                📷 Take Photo / Choose from Gallery
+            </label>
+
+            <input
+                type="file"
+                id="plantImage"
+                accept="image/jpeg,image/png,image/webp"
+                capture="environment"
+                hidden
+            >
+
+            <!-- IMAGE PREVIEW -->
+            <div id="imagePreview" class="image-preview">
+
+                <span>📸</span>
+
+                <h3>Your Plant Photo</h3>
+
+                <p>Your selected photograph will appear here.</p>
+
+            </div>
+
+            <button
+                type="button"
+                id="clearPhoto"
+                class="clear-button"
+                hidden
+            >
+                ✖ Remove Photo
+            </button>
+
+            <!-- ANALYSE BUTTON -->
+            <button
+                type="button"
+                id="analyseButton"
+                class="analyse-button"
+                disabled
+            >
+                🔍 Analyse My Plant
+            </button>
+
+            <!-- LOADING -->
+            <div id="loadingMessage" hidden>
+
+                <h3>🌱 Analysing Your Plant...</h3>
+
+                <p>Please wait while we identify your plant.</p>
+
+            </div>
+
+            <!-- IDENTIFICATION RESULTS -->
+            <div id="analysisResult" class="analysis-result" hidden>
+
+                <h3>🌿 Plant Identification Report</h3>
+
+                <p id="resultMessage"></p>
+
+                <div id="plantResults"></div>
+
+                <!-- PLANT CARE GUIDE -->
+                <div id="plantCareResult"></div>
+
+                <p class="result-note">
+                    These are possible plant identifications,
+                    not guaranteed results. Confidence scores
+                    are model estimates, not proof of accuracy.
+                    General plant care information is not a disease diagnosis.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLANT PROBLEM ADVISOR -->
+        <section class="plant-problem-section">
+
+            <div class="problem-section-heading">
+
+                <span class="problem-icon">🩺</span>
+
+                <h2>Plant Problem & Natural Care Advisor</h2>
+
+                <p>
+                    Notice something unusual in your plant?
+                    Select a visible problem to explore possible causes
+                    and general care suggestions.
+                </p>
+
+            </div>
+
+            <div class="problem-selector-card">
+
+                <label for="plantProblemSelect">
+                    Select the problem you observe
+                </label>
+
+                <select id="plantProblemSelect">
+
+                    <option value="">
+                        -- Choose a Plant Problem --
+                    </option>
+
+                    <option value="yellow-leaves">
+                        🍂 Yellow Leaves
+                    </option>
+
+                    <option value="wilting">
+                        🥀 Wilting Leaves
+                    </option>
+
+                    <option value="leaf-spots">
+                        🍃 Leaf Spots
+                    </option>
+
+                    <option value="poor-growth">
+                        🌱 Poor Plant Growth
+                    </option>
+
+                </select>
+
+                <button
+                    type="button"
+                    id="problemAnalyseButton"
+                    class="problem-analyse-button"
+                >
+                    🔍 Explore Possible Causes
+                </button>
+
+            </div>
+
+            <!-- PROBLEM RESULTS -->
+            <div
+                id="problemResult"
+                class="problem-result-container"
+                aria-live="polite"
+            >
+
+                <div class="problem-empty-state">
+
+                    <span>🌿</span>
+
+                    <h3>Your Plant Care Assistant</h3>
+
+                    <p>
+                        Select a plant problem above to explore
+                        possible causes and suggested care steps.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="problem-note">
+                These suggestions are educational guidance, not
+                a confirmed disease diagnosis. For persistent
+                problems, consult an agricultural expert.
+            </p>
+
+        </section>
+
+
+        <!-- LANGUAGE AND VOICE -->
+        <section class="language-card">
+
+            <div class="doctor-icon">🗣️</div>
+
+            <h2>Choose Your Language</h2>
+
+            <p>Select the language you understand best.</p>
+
+            <select id="languageSelect">
+
+                <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+
+                <option value="en-IN">English</option>
+
+                <option value="hi-IN">हिन्दी (Hindi)</option>
+
+            </select>
+
+            <button
+                type="button"
+                id="speakButton"
+                class="speak-button"
+            >
+                🔊 Listen to Instructions
+            </button>
+
+            <button
+                type="button"
+                id="stopButton"
+                class="stop-button"
+            >
+                ⏹ Stop Voice
+            </button>
+
+            <p id="voiceMessage" class="voice-message">
+                Voice guidance is ready.
+            </p>
+
+        </section>
+
+
+        <!-- FARMER PHOTO TIPS -->
+        <section class="farmer-tips">
+
+            <h2>🌿 How to Take a Good Plant Photo?</h2>
+
+            <p>Follow these simple tips for a clearer photograph.</p>
+
+            <div class="tip-grid">
+
+                <div class="tip-card">
+                    <span>☀️</span>
+                    <h3>Good Lighting</h3>
+                    <p>Take the photograph in natural light.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span>🍃</span>
+                    <h3>Clear Leaf</h3>
+                    <p>Capture the affected leaf clearly.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span>📷</span>
+                    <h3>Steady Camera</h3>
+                    <p>Keep your camera steady.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span>🌱</span>
+                    <h3>Whole Plant</h3>
+                    <p>Include the whole plant when possible.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VRIKSHAYURVEDA -->
+        <section class="doctor-vriksha">
+
+            <h2>🌿 Inspired by Vrikshayurveda</h2>
+
+            <p>
+                Vrikshayurveda is a traditional Indian knowledge
+                system concerning plant life, cultivation,
+                soil and plant care.
+            </p>
+
+            <p>
+                VrikshaCare connects traditional Vrikshayurveda
+                knowledge with modern plant identification technology.
+            </p>
+
+            <a href="/vrikshayurveda" class="learn-button">
+                Explore Vrikshayurveda →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <%- include("partials/footer") %>
+
+
+    <!-- LOAD JAVASCRIPT FILES -->
+    <script src="/js/plantCare.js"></script>
+
+    <script src="/js/plantProblems.js"></script>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script>
+
+        // =================================
+        // ELEMENT REFERENCES
+        // =================================
+
+        const imageInput =
+            document.getElementById("plantImage");
+
+        const preview =
+            document.getElementById("imagePreview");
+
+        const clearButton =
+            document.getElementById("clearPhoto");
+
+        const analyseButton =
+            document.getElementById("analyseButton");
+
+        const analysisResult =
+            document.getElementById("analysisResult");
+
+        const resultMessage =
+            document.getElementById("resultMessage");
+
+        const plantResults =
+            document.getElementById("plantResults");
+
+        const plantCareResult =
+            document.getElementById("plantCareResult");
+
+        const loadingMessage =
+            document.getElementById("loadingMessage");
+
+        let currentImageURL = null;
+
+
+        // =================================
+        // CLEAR OLD RESULTS
+        // =================================
+
+        function clearResults() {
+
+            analysisResult.hidden = true;
+
+            plantResults.innerHTML = "";
+
+            plantCareResult.innerHTML = "";
+
+            resultMessage.textContent = "";
+
+            loadingMessage.hidden = true;
+
+        }
+
+
+        // =================================
+        // IMAGE UPLOAD AND PREVIEW
+        // =================================
+
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+
+                alert("Please select a JPG, PNG or WEBP image.");
+
+                this.value = "";
+
+                return;
+
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+
+                alert("Please select an image smaller than 5 MB.");
+
+                this.value = "";
+
+                return;
+
+            }
+
+            if (currentImageURL) {
+
+                URL.revokeObjectURL(currentImageURL);
+
+            }
+
+            currentImageURL = URL.createObjectURL(file);
+
+            preview.innerHTML = "";
+
+            const img = document.createElement("img");
+
+            img.src = currentImageURL;
+
+            img.alt = "Selected plant photograph";
+
+            preview.appendChild(img);
+
+            clearButton.hidden = false;
+
+            analyseButton.disabled = false;
+
+            analyseButton.textContent = "🔍 Analyse My Plant";
+
+            clearResults();
+
+        });
+
+
+        // =================================
+        // REMOVE PHOTO
+        // =================================
+
+        clearButton.addEventListener("click", function () {
+
+            imageInput.value = "";
+
+            if (currentImageURL) {
+
+                URL.revokeObjectURL(currentImageURL);
+
+                currentImageURL = null;
+
+            }
+
+            preview.innerHTML = `
+                <span>📸</span>
+                <h3>Your Plant Photo</h3>
+                <p>Your selected photograph will appear here.</p>
+            `;
+
+            clearButton.hidden = true;
+
+            analyseButton.disabled = true;
+
+            clearResults();
+
+        });
+
+
+        // =================================
+        // PLANT IDENTIFICATION
+        // =================================
+
+        analyseButton.addEventListener("click", async function () {
+
+            const file = imageInput.files[0];
+
+            if (!file) {
+
+                alert("Please upload a plant photo first.");
+
+                return;
+
+            }
+
+            const formData = new FormData();
+
+            formData.append("plantImage", file);
+
+            analyseButton.disabled = true;
+
+            analyseButton.textContent = "⏳ Analysing...";
+
+            clearResults();
+
+            loadingMessage.hidden = false;
+
+            try {
+
+                const response = await fetch(
+                    "/api/plants/analyse",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const data = await response.json();
+
+                loadingMessage.hidden = true;
+
+                analysisResult.hidden = false;
+
+                if (!response.ok || !data.success) {
+
+                    resultMessage.textContent =
+                        data.message ||
+                        "Unable to identify the plant. Please try again.";
+
+                    return;
+
+                }
+
+                if (
+                    !data.identified ||
+                    !data.plants ||
+                    data.plants.length === 0
+                ) {
+
+                    resultMessage.textContent =
+                        data.message ||
+                        "No plant identification was returned.";
+
+                    return;
+
+                }
+
+                resultMessage.textContent =
+                    "Here are the possible plant matches:";
+
+
+                // DISPLAY IDENTIFICATION RESULTS
+
+                data.plants.forEach((plant, index) => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "plant-result-card";
+
+                    const heading = document.createElement("h4");
+
+                    heading.textContent =
+                        `${index + 1}. ${plant.scientificName}`;
+
+                    const commonName = document.createElement("p");
+
+                    commonName.textContent =
+                        "Common name: " +
+                        (
+                            plant.commonNames &&
+                            plant.commonNames.length
+                                ? plant.commonNames.join(", ")
+                                : "Not available"
+                        );
+
+                    const family = document.createElement("p");
+
+                    family.textContent =
+                        "Family: " + plant.family;
+
+                    const confidence = document.createElement("p");
+
+                    confidence.textContent =
+                        "Model confidence: " +
+                        plant.confidence + "%";
+
+                    card.appendChild(heading);
+
+                    card.appendChild(commonName);
+
+                    card.appendChild(family);
+
+                    card.appendChild(confidence);
+
+                    plantResults.appendChild(card);
+
+                });
+
+
+                // DISPLAY PLANT CARE GUIDE
+
+                const firstPlant = data.plants[0];
+
+                plantCareResult.innerHTML = "";
+
+                if (typeof window.renderPlantCare === "function") {
+
+                    window.renderPlantCare(
+                        firstPlant.scientificName,
+                        plantCareResult
+                    );
+
+                } else {
+
+                    plantCareResult.textContent =
+                        "Plant Care Guide is currently unavailable.";
+
+                }
+
+            } catch (error) {
+
+                console.error("Analysis error:", error);
+
+                loadingMessage.hidden = true;
+
+                analysisResult.hidden = false;
+
+                resultMessage.textContent =
+                    "Unable to connect to the plant identification service. Please check your internet connection and try again.";
+
+            } finally {
+
+                analyseButton.disabled = false;
+
+                analyseButton.textContent =
+                    "🔍 Analyse My Plant";
+
+            }
+
+        });
+
+
+        // =================================
+        // PLANT PROBLEM ADVISOR
+        // =================================
+
+        const plantProblemSelect =
+            document.getElementById("plantProblemSelect");
+
+        const problemAnalyseButton =
+            document.getElementById("problemAnalyseButton");
+
+        const problemResult =
+            document.getElementById("problemResult");
+
+
+        problemAnalyseButton.addEventListener("click", function () {
+
+            const selectedProblem = plantProblemSelect.value;
+
+            if (!selectedProblem) {
+
+                problemResult.innerHTML = "";
+
+                const message = document.createElement("p");
+
+                message.className = "problem-validation";
+
+                message.textContent =
+                    "Please select a plant problem first.";
+
+                problemResult.appendChild(message);
+
+                return;
+
+            }
+
+            if (typeof window.showPlantProblem === "function") {
+
+                window.showPlantProblem(
+                    selectedProblem,
+                    problemResult
+                );
+
+            } else {
+
+                problemResult.textContent =
+                    "Plant Problem Advisor is currently unavailable.";
+
+            }
+
+        });
+
+
+        // =================================
+        // LANGUAGE AND VOICE GUIDANCE
+        // =================================
+
+        const languageSelect =
+            document.getElementById("languageSelect");
+
+        const speakButton =
+            document.getElementById("speakButton");
+
+        const stopButton =
+            document.getElementById("stopButton");
+
+        const voiceMessage =
+            document.getElementById("voiceMessage");
+
+
+        const instructions = {
+
+            "kn-IN":
+                "ನಮಸ್ಕಾರ. ನಿಮ್ಮ ಗಿಡದ ಫೋಟೋ ತೆಗೆದು ಇಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಎಲೆಯ ಮೇಲಿನ ಸಮಸ್ಯೆ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುವಂತೆ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ.",
+
+            "en-IN":
+                "Hello. Take a photograph of your plant and upload it here. Make sure the affected leaf is clearly visible.",
+
+            "hi-IN":
+                "नमस्ते। अपने पौधे की तस्वीर लें और यहां अपलोड करें। ध्यान रखें कि प्रभावित पत्ती साफ दिखाई दे।"
+
+        };
+
+
+        // SPEAK INSTRUCTIONS
+
+        speakButton.addEventListener("click", function () {
+
+            if (!("speechSynthesis" in window)) {
+
+                voiceMessage.textContent =
+                    "Voice guidance is not supported by this browser.";
+
+                return;
+
+            }
+
+            speechSynthesis.cancel();
+
+            const language = languageSelect.value;
+
+            const speech = new SpeechSynthesisUtterance(
+                instructions[language]
+            );
+
+            speech.lang = language;
+
+            speech.rate = 0.85;
+
+            speech.onend = function () {
+
+                voiceMessage.textContent =
+                    "Voice guidance completed.";
+
+            };
+
+            speechSynthesis.speak(speech);
+
+            voiceMessage.textContent =
+                "Playing voice guidance...";
+
+        });
+
+
+        // STOP VOICE
+
+        stopButton.addEventListener("click", function () {
+
+            if ("speechSynthesis" in window) {
+
+                speechSynthesis.cancel();
+
+                voiceMessage.textContent =
+                    "Voice guidance stopped.";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

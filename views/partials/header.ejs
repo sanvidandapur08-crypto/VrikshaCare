@@ -1,0 +1,26 @@
+
+<header class="site-header">
+    <div class="logo">
+        🌿 VrikshaCare
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/plant-scanner">Plant Scanner</a>
+        <a href="/plant-doctor">Plant Doctor</a>
+        <a href="/vrikshayurveda">Vrikshayurveda</a>
+        <a href="/kunapa-jala">Kunapa Jala</a>
+        <a href="/growth-journey">Growth Journey</a>
+        <a href="/ask-vriksha">Ask Vriksha</a>
+        <a href="/reminders">Reminders</a>
+
+        <% if (typeof userName !== "undefined" && userName) { %>
+            <span>Welcome, <%= userName %></span>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        <% } %>
+    </nav>
+</header>
